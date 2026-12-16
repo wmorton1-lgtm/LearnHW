@@ -108,6 +108,14 @@
       }
       ,
       {
+        "source": "/bio",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/bio/**",
+        "destination": "/index.html"
+      },
+      {
         "source": "/chem",
         "destination": "/index.html"
       },

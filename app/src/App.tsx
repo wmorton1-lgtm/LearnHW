@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { Routes, Route, Link, NavLink, Navigate, useLocation, useParams } from 'react-router-dom'
 import Home from './pages/Home.tsx'
+import Bio from './pages/Bio.tsx'
 import Chem from './pages/Chem.tsx'
 import Econ from './pages/Econ.tsx'
 import Math from './pages/Math.tsx'
@@ -45,6 +46,7 @@ const IndexTreeVisualizer = lazy(() => import('./pages/IndexTreeVisualizer.tsx')
 const ObjectsStaticVisualizer = lazy(() => import('./pages/ObjectsStaticVisualizer.tsx'))
 const FileSystemTreeExplorer = lazy(() => import('./widgets/code/file-system-tree/index.tsx'))
 const BinarySearchTreeExplorer = lazy(() => import('./widgets/code/binary-search-tree/index.tsx'))
+const PhylogeneticTree = lazy(() => import('./widgets/bio/phylogenetic-tree/index.tsx'))
 const Cryptography = lazy(() => import('./pages/overviews/Cryptography.tsx'))
 
 function DeckLoading() {
@@ -76,6 +78,7 @@ const PAGE_NAMES: Record<string, string> = {
   '/math': 'Math',
   '/code': 'Computer Science',
   '/stats': 'Statistics',
+  '/bio': 'Biology',
   '/chem': 'Chemistry',
   '/econ': 'Economics',
   '/history': 'History',
@@ -102,9 +105,9 @@ function TopNav() {
 
   return (
     <header className="hw-topnav">
-      <div className="container container--wide hw-topnav__inner" style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }}>
+      <div className="container container--wide hw-topnav__inner">
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <NavLink to="/" end className={({ isActive }) => `hw-nav__link${isActive ? ' active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <NavLink to="/" end aria-label="Home" className={({ isActive }) => `hw-nav__link${isActive ? ' active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <HomeIcon />
           </NavLink>
           {parentLabel && (
@@ -167,6 +170,9 @@ export default function App() {
         <Route path="stats" element={<Stats />} />
         <Route path="stats/overview" element={<Navigate to="/#subject-stats" replace />} />
         <Route path="stats/:widget" element={<WidgetRoute widgets={STATS_WIDGETS} backTo="/stats" />} />
+        <Route path="bio" element={<Bio />} />
+        <Route path="bio/overview" element={<Navigate to="/#subject-bio" replace />} />
+        <Route path="bio/phylogenetic-tree" element={lazyRoute(<PhylogeneticTree />)} />
         <Route path="chem" element={<Chem />} />
         <Route path="chem/overview" element={<Navigate to="/#subject-chem" replace />} />
         <Route path="chem/crystallization" element={<StaticEmbed title="Crystallization Explorer" src="/static/chem/crystallization/crystallization.html" />} />
